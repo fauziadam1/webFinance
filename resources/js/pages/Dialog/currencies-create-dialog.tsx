@@ -5,13 +5,15 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
     Dialog,
+    DialogClose,
     DialogContent,
     DialogDescription,
+    DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from './ui/dialog';
-import { Spinner } from './ui/spinner';
+} from '../../components/ui/dialog';
+import { Spinner } from '../../components/ui/spinner';
 
 type C = {
     name: string;
@@ -53,7 +55,7 @@ export function CurrenciesDialog() {
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={submit} className="space-y-5">
-                    <div className="space-y-2">
+                    <div className="flex flex-col gap-2">
                         <label className="font-medium">Name</label>
                         <Input
                             name="name"
@@ -67,8 +69,7 @@ export function CurrenciesDialog() {
                             </p>
                         )}
                     </div>
-
-                    <div className="space-y-2">
+                    <div className="flex flex-col gap-2">
                         <label className="font-medium">Symbol</label>
                         <Input
                             name="symbol"
@@ -82,8 +83,7 @@ export function CurrenciesDialog() {
                             </p>
                         )}
                     </div>
-
-                    <div className="space-y-2">
+                    <div className="flex flex-col gap-2">
                         <label className="font-medium">Code</label>
                         <Input
                             name="code"
@@ -97,15 +97,19 @@ export function CurrenciesDialog() {
                             </p>
                         )}
                     </div>
-
-                    <Button
-                        type="submit"
-                        onClick={() => submit()}
-                        disabled={processing}
-                    >
-                        {processing ? <Spinner /> : ''}
-                        Create
-                    </Button>
+                    <DialogFooter>
+                        <DialogClose>
+                            <Button variant="outline">Cancel</Button>
+                        </DialogClose>
+                        <Button
+                            type="submit"
+                            onClick={submit}
+                            disabled={processing}
+                        >
+                            {processing ? <Spinner /> : ''}
+                            Create
+                        </Button>
+                    </DialogFooter>
                 </form>
             </DialogContent>
         </Dialog>

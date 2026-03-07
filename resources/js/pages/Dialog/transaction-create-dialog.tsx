@@ -1,15 +1,14 @@
+import { usePage } from '@inertiajs/react';
 import { ChevronDown, Plus } from 'lucide-react';
-import { CategoryDialog } from './category-create-dialog';
-import { CurrenciesDialog } from './currencies-create-dialog';
-import { Button } from './ui/button';
-import { ButtonGroup } from './ui/button-group';
+import { Button } from '../../components/ui/button';
+import { ButtonGroup } from '../../components/ui/button-group';
 import {
     Dialog,
     DialogContent,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
-} from './ui/dialog';
+} from '../../components/ui/dialog';
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -17,10 +16,21 @@ import {
     DropdownMenuItem,
     DropdownMenuLabel,
     DropdownMenuTrigger,
-} from './ui/dropdown-menu';
+} from '../../components/ui/dropdown-menu';
+import { CategoryDialog } from './category-create-dialog';
+import { CurrenciesDialog } from './currencies-create-dialog';
 import { WalletDialog } from './wallet-create-dialog';
 
+type Currencies = {
+    id: string;
+    name: string;
+    code: string;
+    symbol: string;
+};
+
 export function TransactionDialog() {
+    const { currencies } = usePage<{ currencies: Currencies[] }>().props;
+
     return (
         <Dialog>
             <ButtonGroup>
@@ -44,7 +54,7 @@ export function TransactionDialog() {
                             <DropdownMenuItem
                                 onClick={(e) => e.preventDefault()}
                             >
-                                <WalletDialog />
+                                <WalletDialog currencies={currencies} />
                             </DropdownMenuItem>
                             <DropdownMenuItem
                                 onClick={(e) => e.preventDefault()}
@@ -64,7 +74,6 @@ export function TransactionDialog() {
                 <DialogHeader>
                     <DialogTitle>Add Transaction</DialogTitle>
                 </DialogHeader>
-                <form></form>
             </DialogContent>
         </Dialog>
     );

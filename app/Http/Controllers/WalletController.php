@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Wallet;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class WalletController extends Controller
 {
@@ -11,15 +12,16 @@ class WalletController extends Controller
     {
         $wallet = Wallet::where('user_id', $request->user()->id)->get();
 
-        return inertia($wallet);
+        return Inertia::render('wallet', [
+            'wallet' => $wallet
+        ]);
     }
 
     public function store(Request $request)
     {
         $request->validate([
             'name' => 'required|string|max:255',
-            'user_id' => 'required|exists:users,id',
-            'currencie_id' => 'required|exists:currencies'
+            'currencie_id' => 'required|exists:currencies,id'
         ]);
 
         $wallet = Wallet::create([
@@ -28,7 +30,7 @@ class WalletController extends Controller
             'currencie_id' => $request->currencie_id
         ]);
 
-        return inertia($wallet);
+        return redirect()->back();
     }
 
     public function delete($id)

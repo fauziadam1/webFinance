@@ -9,6 +9,12 @@ class Category extends Model
     protected $fillable = [
         'name',
         'icon',
-        'type'
+        'type',
+        'user_id'
     ];
+
+    public function transaction()
+    {
+        return $this->belongsTo(Transaction::class);
+    }
 }

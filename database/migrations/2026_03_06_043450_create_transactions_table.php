@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->text('note');
             $table->integer('amount');
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->foreignId('wallet_id')->constrained()->cascadeOnDelete();
             $table->foreignId('categorie_id')->constrained()->cascadeOnDelete();
             $table->timestamps();

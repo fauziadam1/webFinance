@@ -9,7 +9,8 @@ class Currencie extends Model
     protected $fillable = [
         'name',
         'symbol',
-        'code'
+        'code',
+        'user_id'
     ];
 
     public function wallet()

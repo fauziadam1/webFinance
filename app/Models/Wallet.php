@@ -16,4 +16,9 @@ class Wallet extends Model
     {
         return $this->hasMany(Currencie::class);
     }
+
+    public function transaction()
+    {
+        return $this->belongsTo(Transaction::class);
+    }
 }
